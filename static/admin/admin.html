@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Админка</title>
+    <link rel="stylesheet" href="/static/admin/style.css">
+</head>
+
+<body>
+    <nav class="nav"><a href="">Все задачи</a><a class="active" href="">Админка</a><a
+            href="">Пользователь</a></nav>
+    <main class="container">
+        <div class="header">
+            <h1>Админка</h1><button class="btn primary">Добавить</button>
+        </div>
+        <section class="section">
+            <h2>Пользователи</h2>
+            <div class="panel">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Имя</th>
+                            <th>Email</th>
+                            <th>Роль</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Алексей</td>
+                            <td>alex@example.com</td>
+                            <td>admin</td>
+                            <td><button class="link">Изменить</button></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Мария</td>
+                            <td>maria@example.com</td>
+                            <td>user</td>
+                            <td><button class="link">Изменить</button></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Илья</td>
+                            <td>ilya@example.com</td>
+                            <td>user</td>
+                            <td><button class="link">Изменить</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section class="section">
+            <h2>Задачи</h2>
+            <div class="panel">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Название</th>
+                            <th>Создатель</th>
+                            <th>Статус</th>
+                            <th>Дедлайн</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>12</td>
+                            <td>Сверстать страницу авторизации</td>
+                            <td>Алексей</td>
+                            <td><span class="status work">В работе</span></td>
+                            <td>30.11.2026</td>
+                            <td><button class="link" onclick="alert('Здесь будет PATCH /tasks/12')">Изменить</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>11</td>
+                            <td>Подключить PostgreSQL</td>
+                            <td>Мария</td>
+                            <td><span class="status wait">Ожидает</span></td>
+                            <td>01.12.2026</td>
+                            <td><button class="link" onclick="alert('Здесь будет PATCH /tasks/11')">Изменить</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
