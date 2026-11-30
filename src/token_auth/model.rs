@@ -1,4 +1,6 @@
 use serde::{Deserialize, Serialize};
+use hmac::{Hmac};
+use sha2::Sha256;
 
 #[derive(Serialize, Deserialize)]
 pub struct Header {
@@ -11,3 +13,5 @@ pub struct Payload {
     pub role: String,
     pub exp: u64,
 }
+
+pub type HmacSha256 = Hmac<Sha256>;

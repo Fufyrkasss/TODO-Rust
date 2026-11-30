@@ -10,15 +10,13 @@ use base64::{
 
 use std::env;
 
-use hmac::{Hmac, Mac};
-use sha2::Sha256;
+use hmac::Mac;
 
 use super::model::{
     Payload,
-    Header
+    Header,
+    HmacSha256
 };
-
-type HmacSha256 = Hmac<Sha256>;
 
 pub fn create_token(user_id: i32, role: String, exp_time_in_hours: u64) -> String {
     let now = SystemTime::now()
@@ -50,7 +48,7 @@ pub fn create_token(user_id: i32, role: String, exp_time_in_hours: u64) -> Strin
     mac.update(message.as_bytes());
     let signature = mac.finalize().into_bytes();
     let signature_encoded = URL_SAFE_NO_PAD.encode(signature);
-    let token = format!("{}.{}.{}.",
+    let token = format!("{}.{}.{}",
         header_encoded,
         payload_encoded,
         signature_encoded

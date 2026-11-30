@@ -1,28 +1,51 @@
 use axum::{
-    Router,
-    routing::get,
+    Router, middleware::from_fn_with_state, routing::{get, post},
 };
+use std::sync::{Arc, Mutex};
 use tower_http::services::ServeDir;
 
 mod db;
 mod models;
 mod handlers;
 mod token_auth;
+mod api;
+mod middleware_auth;
 
 #[tokio::main]
 async fn main() {
     dotenvy::dotenv().ok();
-    let conn = db::connect().unwrap();
-    db::init::init_db(&conn).unwrap();
-    let app = Router::new()
+    let state = models::state::AppState {
+        conn: Arc::new(Mutex::new(db::connect().unwrap()))
+    };
+    db::init::init_db(&state.conn.lock().unwrap()).unwrap();
+
+    let api_routes =  Router::new()
+        .route("/register", post(api::register::register_handler))
+        .route("/login", post(api::login::login_handler));
+
+    let public_routes = Router::new()
         .route("/sign_up", get(handlers::signup::sign_up_handler))
-        .route("/log_in", get(handlers::login::login_handler))
-        .route("/all_tasks", get(handlers::all_tasks::all_tasks_handler))
+        .route("/log_in", get(handlers::login::login_handler));
+
+    let admin_routes = Router::new()
         .route("/admin", get(handlers::admin::admin_handler))
+        .layer(from_fn_with_state(state.clone(),middleware_auth::auth_admin::admin_middleware));
+
+    let user_routes = Router::new()
+        .route("/all_tasks", get(handlers::all_tasks::all_tasks_handler))
         .route("/my_user", get(handlers::user::user_handler))
-        .nest_service("/static", ServeDir::new("static"));
+        .layer(from_fn_with_state(state.clone(),middleware_auth::auth_user::user_middleware));
+
+    let app = public_routes
+        .merge(user_routes)
+        .merge(admin_routes)
+        .merge(api_routes)
+        .nest_service("/static", ServeDir::new("static"))
+        .with_state(state);
+
     let listener = tokio::net::TcpListener::bind("127.0.0.1:3000")
         .await
         .unwrap();
+
     axum::serve(listener, app).await.unwrap();
 }

@@ -1,72 +1,112 @@
 :root {
-    --bg: #0f1117; /*main background*/
-    --surface: #181b24; /*cards, panels*/
+    --bg: #0f1117;
+    --surface: #181b24;
     --surface-hover: #222633;
-    --text: #f1f3f5; /*main text*/
-    --text-muted: #9298a6; /*secondary text*/
-    --primary: #7c5cff; /* main */
+    --text: #f1f3f5;
+    --text-muted: #9298a6;
+    --primary: #7c5cff;
     --primary-hover: #9178ff;
     --border: #292d3a;
     --success: #4ade80;
     --danger: #f87171;
 }
+
 .main {
     width: 100%;
     height: 100dvh;
+
     background: var(--bg);
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     font-family: Arial, sans-serif;
 }
+
 .reg {
     width: 25%;
     height: 50%;
+
     background: var(--surface);
     border: 1px solid var(--border);
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+
     color: var(--text);
+
     gap: 5%;
 }
-.login {
-    background: var(--bg);
-    color: var(--text);
-    border: 1px solid var(--border);
-    width: 60%;
-    height: 8%;
-}
-.login:focus {
-    border-color: var(--primary);
-}
-.login::placeholder {
-    color: var(--text-muted);
-}
+
+.login,
+.email,
 .password {
-    background: var(--bg);
-    color: var(--text);
-    border: 1px solid var(--border);
     width: 60%;
     height: 8%;
+
+    box-sizing: border-box;
+
+    background: var(--bg);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+
+    padding: 0 10px;
 }
+
+.login:focus,
+.email:focus,
 .password:focus {
+    outline: none;
     border-color: var(--primary);
 }
+
+.login::placeholder,
+.email::placeholder,
 .password::placeholder {
     color: var(--text-muted);
 }
+
 .auth {
     width: 18%;
+    min-width: 80px;
     height: 9%;
+
     margin-top: 5%;
+
     background: var(--primary);
     color: var(--text);
+
     font-size: 14px;
+
     border: none;
+
     text-align: center;
+    white-space: nowrap;
+
+    cursor: pointer;
 }
+
 .auth:hover {
     background: var(--primary-hover);
+}
+
+.login-button {
+    background: none;
+    border: none;
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    margin-top: -3%;
+}
+
+.login-button:hover {
+    color: var(--primary);
 }

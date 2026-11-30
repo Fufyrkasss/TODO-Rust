@@ -7,8 +7,8 @@ pub fn init_db(conn: &Connection) -> Result<()> {
     conn.execute(
         "CREATE TABLE IF NOT EXISTS user (
             id       INTEGER PRIMARY KEY,
-            name     TEXT NOT NULL,
-            email    TEXT NOT NULL,
+            name     TEXT UNIQUE,
+            email    TEXT UNIQUE,
             password TEXT NOT NULL,
             role     INTEGER
         )",
@@ -56,12 +56,12 @@ pub fn init_db(conn: &Connection) -> Result<()> {
     )?;
     conn.execute(
         "INSERT OR IGNORE INTO role(name)
-        VALUES ('user')",
+        VALUES ('admin')",
         (),
     )?;
     conn.execute(
         "INSERT OR IGNORE INTO role(name)
-        VALUES ('admin')",
+        VALUES ('user')",
         (),
     )?;
     conn.execute(
