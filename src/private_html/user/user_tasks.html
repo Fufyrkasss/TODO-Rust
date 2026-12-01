@@ -3,61 +3,140 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Пользователь</title>
+
     <link rel="stylesheet" href="/static/user/style.css">
 </head>
 
 <body>
-    <nav class="nav"><a href="http://localhost:3000/all_tasks">Все задачи</a><a href="http://localhost:3000/admin">Админка</a><a
-            class="active" href="http://localhost:3000/my_user">Пользователь</a></nav>
+
+    <nav class="nav">
+        <a href="/all_tasks">Все задачи</a>
+        <a href="/admin">Админка</a>
+        <a class="active" href="/my_user">Пользователь</a>
+    </nav>
+
     <main class="container">
+
         <div class="header">
-            <div>
-                <h1>Пользователь</h1>
-            </div><a class="back">← Назад</a>
+            <h1>Пользователь</h1>
         </div>
+
+
+        <!-- Информация о пользователе -->
+
         <div class="user-info">
-            <div><span class="label">ID</span>
-                <div class="value">2</div>
+
+            <div>
+                <span class="label">ID</span>
+                <div class="value" id="user-id"></div>
             </div>
-            <div><span class="label">Имя</span>
-                <div class="value">Мария Иванова</div>
+
+            <div>
+                <span class="label">Имя</span>
+                <div class="value" id="user-name"></div>
             </div>
-            <div><span class="label">Email</span>
-                <div class="value">maria@example.com</div>
+
+            <div>
+                <span class="label">Email</span>
+                <div class="value" id="user-email"></div>
             </div>
-            <div><span class="label">Роль</span>
-                <div class="value">user</div>
+
+            <div>
+                <span class="label">Роль</span>
+                <div class="value" id="user-role"></div>
             </div>
+
         </div>
+
+
+        <!-- Добавление задачи -->
+
         <section>
-            <h2 style="font-size:15px;font-weight:600;margin:0 0 11px">Задачи</h2>
-            <div class="panel">
-                <div class="task">
-                    <div><span class="status work">В работе</span>
-                        <h3>Подключить PostgreSQL</h3>
-                        <p>Настроить соединение с backend и проверить запросы к базе данных.</p>
-                        <div class="meta">ID 11 · Дедлайн: 01.12.2026</div>
-                    </div><button class="link">Изменить</button>
+
+            <h2>Добавить задачу</h2>
+
+            <div class="add-task">
+
+                <label>
+                    Название
+
+                    <input
+                        id="task-name"
+                        type="text"
+                        placeholder="Введите название задачи"
+                    >
+                </label>
+
+
+                <label>
+                    Описание
+
+                    <textarea
+                        id="task-content"
+                        placeholder="Введите описание задачи"
+                    ></textarea>
+                </label>
+
+
+                <div class="two">
+
+                    <label>
+                        Статус
+
+                        <select id="task-status">
+                            <option value="2">Ожидает</option>
+                            <option value="3">В работе</option>
+                            <option value="1">Выполнено</option>
+                        </select>
+                    </label>
+
+
+                    <label>
+                        Дедлайн
+
+                        <input
+                            id="task-deadline"
+                            type="date"
+                        >
+                    </label>
+
                 </div>
-                <div class="task">
-                    <div><span class="status done">Выполнено</span>
-                        <h3>Добавить страницу профиля</h3>
-                        <p>Сделать отображение имени, email и роли пользователя.</p>
-                        <div class="meta">ID 8 · Дедлайн: 26.11.2026</div>
-                    </div><button class="link">Изменить</button>
-                </div>
-                <div class="task">
-                    <div><span class="status wait">Ожидает</span>
-                        <h3>Протестировать API</h3>
-                        <p>Проверить создание, изменение и получение задач.</p>
-                        <div class="meta">ID 6 · Дедлайн: 03.12.2026</div>
-                    </div><button class="link">Изменить</button>
-                </div>
+
+
+                <button
+                    class="btn primary"
+                    id="create-task"
+                >
+                    Добавить задачу
+                </button>
+
             </div>
+
         </section>
+
+
+        <!-- Мои задачи -->
+
+        <section>
+
+            <h2>Мои задачи</h2>
+
+            <div
+                class="panel"
+                id="tasks-list"
+            >
+            </div>
+
+        </section>
+
     </main>
+
+
+    <script src="/static/user/script.js"></script>
+
 </body>
 
 </html>

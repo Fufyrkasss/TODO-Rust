@@ -19,9 +19,16 @@ async fn main() {
     };
     db::init::init_db(&state.conn.lock().unwrap()).unwrap();
 
-    let api_routes =  Router::new()
+    let public_api_routes =  Router::new()
         .route("/register", post(api::register::register_handler))
         .route("/login", post(api::login::login_handler));
+
+    let user_api_routes = Router::new()
+        .route("/me", get(api::user::get_current_user))
+        .route("/my_tasks", get(api::tasks::get_my_tasks_handler))
+        .route("/create_task", post(api::tasks::create_task_handler))
+        .route("/get_all_tasks", get(api::tasks::get_all_tasks_handler))
+        .layer(from_fn_with_state(state.clone(),middleware_auth::auth_user::user_middleware));
 
     let public_routes = Router::new()
         .route("/sign_up", get(handlers::signup::sign_up_handler))
@@ -39,7 +46,8 @@ async fn main() {
     let app = public_routes
         .merge(user_routes)
         .merge(admin_routes)
-        .merge(api_routes)
+        .merge(public_api_routes)
+        .merge(user_api_routes)
         .nest_service("/static", ServeDir::new("static"))
         .with_state(state);
 

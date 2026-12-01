@@ -1,59 +1,86 @@
 body {
     margin: 0;
+
     background: #101010;
     color: #e5e5e5;
+
     font-family: Arial, sans-serif;
 }
+
+/* Навигация */
 
 .nav {
     width: 90%;
     height: 7vh;
+
     margin: 0 auto;
+
     display: flex;
     align-items: center;
+
     gap: 3%;
+
     border-bottom: 1px solid #292929;
 }
 
 .nav a {
     color: #858585;
+
     text-decoration: none;
+
     font-size: 15px;
+
+    transition: color 0.15s;
+}
+
+.nav a:hover {
+    color: #e5e5e5;
 }
 
 .nav a.active {
     color: #9b8cff;
 }
 
+
+/* Основная часть */
+
 .container {
     width: 90%;
+
     margin: 0 auto;
+
     padding-top: 5vh;
 }
 
+
+/* Заголовок */
+
 .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    margin-bottom: 3vh;
 }
 
 h1 {
     margin: 0;
+
     font-size: 26px;
 }
 
-.back {
-    color: #9b8cff;
-    text-decoration: none;
-}
+
+/* Информация о пользователе */
 
 .user-info {
     display: flex;
+
     gap: 2%;
-    margin: 4vh 0;
+
+    margin-bottom: 4vh;
+
     padding: 2%;
+
     background: #151515;
+
     border: 1px solid #292929;
+
     border-radius: 6px;
 }
 
@@ -63,8 +90,11 @@ h1 {
 
 .label {
     display: block;
+
     color: #858585;
+
     font-size: 13px;
+
     margin-bottom: 1vh;
 }
 
@@ -72,23 +102,131 @@ h1 {
     color: #e5e5e5;
 }
 
+
+/* Заголовки секций */
+
+section {
+    margin-bottom: 4vh;
+}
+
 section h2 {
     font-size: 15px;
+
     font-weight: 600;
+
     margin: 0 0 1.5vh;
 }
 
+
+/* Добавление задачи */
+
+.add-task {
+    padding: 2.5%;
+
+    background: #151515;
+
+    border: 1px solid #292929;
+
+    border-radius: 6px;
+}
+
+.add-task label {
+    display: block;
+
+    margin-bottom: 2vh;
+
+    color: #858585;
+
+    font-size: 13px;
+}
+
+.add-task input,
+.add-task textarea,
+.add-task select {
+    display: block;
+
+    width: 100%;
+
+    margin-top: 1vh;
+
+    padding: 1.5vh 1%;
+
+    box-sizing: border-box;
+
+    background: #101010;
+
+    color: #e5e5e5;
+
+    border: 1px solid #292929;
+
+    font-family: Arial, sans-serif;
+}
+
+.add-task input:focus,
+.add-task textarea:focus,
+.add-task select:focus {
+    outline: none;
+
+    border-color: #9b8cff;
+}
+
+.add-task textarea {
+    height: 15vh;
+
+    resize: vertical;
+}
+
+.two {
+    display: flex;
+
+    gap: 2%;
+}
+
+.two label {
+    width: 50%;
+}
+
+
+/* Кнопка */
+
+.btn {
+    border: none;
+
+    padding: 1.5vh 2%;
+
+    cursor: pointer;
+}
+
+.primary {
+    background: #9b8cff;
+
+    color: #101010;
+}
+
+.primary:hover {
+    background: #aa9dff;
+}
+
+
+/* Список задач */
+
 .panel {
     background: #151515;
+
     border: 1px solid #292929;
+
     border-radius: 6px;
+
     overflow: hidden;
 }
 
 .task {
     display: flex;
+
     justify-content: space-between;
+
     padding: 2.5%;
+
     border-bottom: 1px solid #292929;
 }
 
@@ -98,49 +236,49 @@ section h2 {
 
 .task h3 {
     margin: 1vh 0;
+
     font-size: 17px;
 }
 
 .task p {
     margin: 0 0 1.5vh;
+
     color: #b0b0b0;
 }
 
 .meta {
     color: #858585;
+
     font-size: 13px;
 }
 
+
+/* Статусы */
+
 .status {
     display: inline-block;
+
     padding: 0.7vh 1%;
+
     border-radius: 4px;
+
     font-size: 13px;
 }
 
 .work {
     color: #d6ccff;
+
     background: #28233d;
 }
 
 .wait {
     color: #e5d7a8;
+
     background: #383323;
 }
 
 .done {
     color: #a8d6b0;
+
     background: #26392b;
-}
-
-.link {
-    align-self: center;
-    background: none;
-    border: none;
-    color: #9b8cff;
-    cursor: pointer;
-}
-
-.link:hover {
-    text-decoration: underline;
 }

@@ -40,33 +40,38 @@ pub fn init_db(conn: &Connection) -> Result<()> {
         (),
     )?;
     conn.execute(
-        "INSERT OR IGNORE INTO status(name)
-        VALUES ('done')",
+        "INSERT OR IGNORE INTO status(id, name)
+        VALUES (1, 'done')",
         (),
     )?;
     conn.execute(
-        "INSERT OR IGNORE INTO status(name)
-        VALUES ('undone')",
+        "INSERT OR IGNORE INTO status(id, name)
+        VALUES (2, 'undone')",
         (),
     )?;
     conn.execute(
-        "INSERT OR IGNORE INTO status(name)
-        VALUES ('in progress')",
+        "INSERT OR IGNORE INTO status(id, name)
+        VALUES (3, 'in progress')",
         (),
     )?;
     conn.execute(
-        "INSERT OR IGNORE INTO role(name)
-        VALUES ('admin')",
+        "INSERT OR IGNORE INTO role(id, name)
+        VALUES (1, 'admin')",
         (),
     )?;
     conn.execute(
-        "INSERT OR IGNORE INTO role(name)
-        VALUES ('user')",
+        "INSERT OR IGNORE INTO role(id, name)
+        VALUES (2, 'user')",
         (),
     )?;
     conn.execute(
-        "INSERT OR IGNORE INTO user (name, email, password, role)
-        VALUES ('admin', 'Admin@gg.com', 'admin', 1)",
+        "INSERT OR IGNORE INTO user (id, name, email, password, role)
+        VALUES (1, 'admin', 'Admin@gg.com', 'admin', 1)",
+        (),
+    )?;
+    conn.execute(
+        "INSERT OR IGNORE INTO task (id, name, content, status, creator, deadline)
+        VALUES (1, 'TestTask', 'testing the tasks', 3, 2, 'inf')",
         (),
     )?;
     Ok(())

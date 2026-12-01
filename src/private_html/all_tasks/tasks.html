@@ -3,26 +3,34 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Все задачи</title>
+
     <link rel="stylesheet" href="/static/all_tasks/style.css">
 </head>
 
 <body>
-    <nav class="nav"><a class="active" href="http://localhost:3000/all_tasks">Все задачи</a><a href="http://localhost:3000/admin">Админка</a><a
-            href="http://localhost:3000/my_user">Пользователь</a></nav>
+
+    <nav class="nav">
+        <a class="active" href="/all_tasks">Все задачи</a>
+        <a href="/admin">Админка</a>
+        <a href="/my_user">Пользователь</a>
+    </nav>
+
     <main class="container">
+
         <div class="header">
-            <h1>Все задачи</h1><button class="btn primary">Добавить</button>
+            <div>
+                <h1>Все задачи</h1>
+                <p>Список доступных задач</p>
+            </div>
         </div>
-        <div class="controls"><input id="search" class="search" placeholder="Поиск..."><select id="filter">
-                <option value="">Все статусы</option>
-                <option>В работе</option>
-                <option>Ожидает</option>
-                <option>Выполнено</option>
-            </select></div>
+
         <div class="panel">
+
             <table id="tasks">
+
                 <thead>
                     <tr>
                         <th>ID</th>
@@ -30,62 +38,20 @@
                         <th>Создатель</th>
                         <th>Статус</th>
                         <th>Дедлайн</th>
-                        <th></th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td>12</td>
-                        <td><b>Сверстать страницу авторизации</b><small>Форма входа и регистрации</small></td>
-                        <td>Алексей</td>
-                        <td><span class="status work">В работе</span></td>
-                        <td>30.11.2026</td>
-                        <td><button class="link" onclick="openTask()">Изменить</button></td>
-                    </tr>
-                    <tr>
-                        <td>11</td>
-                        <td><b>Подключить PostgreSQL</b><small>Настроить соединение с базой</small></td>
-                        <td>Мария</td>
-                        <td><span class="status wait">Ожидает</span></td>
-                        <td>01.12.2026</td>
-                        <td><button class="link">Изменить</button></td>
-                    </tr>
-                    <tr>
-                        <td>10</td>
-                        <td><b>Обновить документацию API</b><small>Добавить новые endpoints</small></td>
-                        <td>Илья</td>
-                        <td><span class="status done">Выполнено</span></td>
-                        <td>27.11.2026</td>
-                        <td><button class="link">Изменить</button></td>
-                    </tr>
-                    <tr>
-                        <td>9</td>
-                        <td><b>Исправить авторизацию</b><small>Проверить срок действия токена</small></td>
-                        <td>Алексей</td>
-                        <td><span class="status late">Просрочено</span></td>
-                        <td>25.11.2026</td>
-                        <td><button class="link">Изменить</button></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </main>
-    <div class="modal" id="taskModal">
-        <div class="modal-box">
-            <div class="modal-head">
-                <h2>Задача</h2><button class="close">×</button>
-            </div>
-            <div class="form"><label>Имя<input value="Новая задача"></label><label>Контент<textarea
-                        placeholder="Описание задачи"></textarea></label>
-                <div class="two"><label>Создатель<input value="Алексей"></label><label>Статус<select>
-                            <option>Ожидает</option>
-                            <option>В работе</option>
-                            <option>Выполнено</option>
-                        </select></label></div><label>Дедлайн<input type="date"></label><button class="btn primary">Сохранить</button>
-            </div>
-        </div>
-    </div>
 
-    </body>
+                <tbody id="tasks-body">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+    <script src="/static/all_tasks/script.js"></script>
+
+</body>
 
 </html>
