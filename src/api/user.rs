@@ -6,7 +6,10 @@ use axum::{
 
 use crate::{
     models::state::AppState,
+    models::user::EditUserRequest,
     token_auth::validate::validate_token,
+    db::user::get_all_users,
+    db::user::update_user,
 };
 
 pub async fn get_current_user(
@@ -74,4 +77,57 @@ pub async fn get_current_user(
             crate::models::user::Role::None => "none",
         }
     }))
+}
+pub async fn get_all_users_handler(
+    State(state): State<AppState>,
+) -> impl IntoResponse {
+
+    let conn = state.conn.lock().unwrap();
+
+    match get_all_users(&conn) {
+
+        Ok(users) => {
+            Json(serde_json::json!({
+                "users": users
+            }))
+        }
+
+        Err(_) => {
+            Json(serde_json::json!({
+                "error": "Failed to get users"
+            }))
+        }
+    }
+}
+pub async fn edit_user_handler(
+    State(state): State<AppState>,
+    Json(data): Json<EditUserRequest>,
+) -> impl IntoResponse {
+
+    let conn = state.conn.lock().unwrap();
+
+    match update_user(
+        &conn,
+        data.id,
+        data.name,
+        data.email,
+        data.role,
+    ) {
+
+        Ok(_) => {
+
+            Json(serde_json::json!({
+                "message": "User updated"
+            }))
+
+        }
+
+        Err(_) => {
+
+            Json(serde_json::json!({
+                "error": "Failed to update user"
+            }))
+
+        }
+    }
 }

@@ -69,10 +69,5 @@ pub fn init_db(conn: &Connection) -> Result<()> {
         VALUES (1, 'admin', 'Admin@gg.com', 'admin', 1)",
         (),
     )?;
-    conn.execute(
-        "INSERT OR IGNORE INTO task (id, name, content, status, creator, deadline)
-        VALUES (1, 'TestTask', 'testing the tasks', 3, 2, 'inf')",
-        (),
-    )?;
     Ok(())
 }

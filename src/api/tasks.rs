@@ -12,6 +12,8 @@ use crate::{
     models::task::CreateTaskRequest,
     db::task::create_task as create_task_db,
     db::task::get_all_tasks,
+    db::task::update_task,
+    models::task::EditTaskRequest,
 };
 
 pub async fn get_my_tasks_handler(
@@ -176,6 +178,35 @@ pub async fn get_all_tasks_handler(
         Err(_) => {
             Json(serde_json::json!({
                 "error": "Failed to get tasks"
+            }))
+        }
+    }
+}
+pub async fn edit_task_handler(
+    State(state): State<AppState>,
+    Json(data): Json<EditTaskRequest>,
+) -> impl IntoResponse {
+
+    let conn = state.conn.lock().unwrap();
+
+    match update_task(
+        &conn,
+        data.id,
+        data.name,
+        data.content,
+        data.status,
+        data.deadline,
+    ) {
+
+        Ok(_) => {
+            Json(serde_json::json!({
+                "message": "Task updated"
+            }))
+        }
+
+        Err(_) => {
+            Json(serde_json::json!({
+                "error": "Failed to update task"
             }))
         }
     }

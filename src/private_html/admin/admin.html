@@ -2,96 +2,301 @@
 <html lang="ru">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Админка</title>
+
     <link rel="stylesheet" href="/static/admin/style.css">
+
 </head>
 
+
 <body>
-    <nav class="nav"><a href="http://localhost:3000/all_tasks">Все задачи</a><a class="active" href="http://localhost:3000/admin">Админка</a><a
-            href="http://localhost:3000/my_user">Пользователь</a></nav>
+
+    <nav class="nav">
+
+        <a href="/all_tasks">
+            Все задачи
+        </a>
+
+        <a class="active" href="/admin">
+            Админка
+        </a>
+
+        <a href="/my_user">
+            Пользователь
+        </a>
+
+    </nav>
+
+
     <main class="container">
+
+
         <div class="header">
-            <h1>Админка</h1><button class="btn primary">Добавить</button>
+
+            <h1>
+                Админка
+            </h1>
+
         </div>
+
+
+        <!-- Пользователи -->
+
         <section class="section">
-            <h2>Пользователи</h2>
+
+            <h2>
+                Пользователи
+            </h2>
+
+
             <div class="panel">
+
                 <table>
+
                     <thead>
+
                         <tr>
-                            <th>ID</th>
-                            <th>Имя</th>
-                            <th>Email</th>
-                            <th>Роль</th>
+
+                            <th>
+                                ID
+                            </th>
+
+                            <th>
+                                Имя
+                            </th>
+
+                            <th>
+                                Email
+                            </th>
+
+                            <th>
+                                Роль
+                            </th>
+
                             <th></th>
+
                         </tr>
+
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>Алексей</td>
-                            <td>alex@example.com</td>
-                            <td>admin</td>
-                            <td><button class="link">Изменить</button></td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>Мария</td>
-                            <td>maria@example.com</td>
-                            <td>user</td>
-                            <td><button class="link">Изменить</button></td>
-                        </tr>
-                        <tr>
-                            <td>3</td>
-                            <td>Илья</td>
-                            <td>ilya@example.com</td>
-                            <td>user</td>
-                            <td><button class="link">Изменить</button></td>
-                        </tr>
+
+
+                    <tbody id="users-body">
                     </tbody>
+
                 </table>
+
             </div>
+
         </section>
+
+
+        <!-- Задачи -->
+
         <section class="section">
-            <h2>Задачи</h2>
+
+            <h2>
+                Задачи
+            </h2>
+
+
             <div class="panel">
+
                 <table>
+
                     <thead>
+
                         <tr>
-                            <th>ID</th>
-                            <th>Название</th>
-                            <th>Создатель</th>
-                            <th>Статус</th>
-                            <th>Дедлайн</th>
+
+                            <th>
+                                ID
+                            </th>
+
+                            <th>
+                                Название
+                            </th>
+
+                            <th>
+                                Создатель
+                            </th>
+
+                            <th>
+                                Статус
+                            </th>
+
+                            <th>
+                                Дедлайн
+                            </th>
+
                             <th></th>
+
                         </tr>
+
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>12</td>
-                            <td>Сверстать страницу авторизации</td>
-                            <td>Алексей</td>
-                            <td><span class="status work">В работе</span></td>
-                            <td>30.11.2026</td>
-                            <td><button class="link" onclick="alert('Здесь будет PATCH /tasks/12')">Изменить</button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>11</td>
-                            <td>Подключить PostgreSQL</td>
-                            <td>Мария</td>
-                            <td><span class="status wait">Ожидает</span></td>
-                            <td>01.12.2026</td>
-                            <td><button class="link" onclick="alert('Здесь будет PATCH /tasks/11')">Изменить</button>
-                            </td>
-                        </tr>
+
+
+                    <tbody id="tasks-body">
                     </tbody>
+
                 </table>
+
             </div>
+
         </section>
+
+
+        <!-- Редактирование задачи -->
+
+        <section class="edit-form" id="task-edit-form">
+
+            <h2>
+                Изменить задачу
+            </h2>
+
+
+            <input type="hidden" id="edit-task-id">
+
+
+            <label>
+
+                Название
+
+                <input type="text" id="edit-task-name">
+
+            </label>
+
+
+            <label>
+
+                Описание
+
+                <textarea id="edit-task-content"></textarea>
+
+            </label>
+
+
+            <label>
+
+                Статус
+
+                <select id="edit-task-status">
+
+                    <option value="1">
+                        Выполнено
+                    </option>
+
+                    <option value="2">
+                        Ожидает
+                    </option>
+
+                    <option value="3">
+                        В работе
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <label>
+
+                Дедлайн
+
+                <input type="date" id="edit-task-deadline">
+
+            </label>
+
+
+            <div class="edit-buttons">
+
+                <button class="btn primary" id="save-task">
+                    Сохранить
+                </button>
+
+
+                <button class="btn cancel" id="cancel-task">
+                    Отмена
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Редактирование пользователя -->
+
+        <section class="edit-form" id="user-edit-form">
+
+            <h2>
+                Изменить пользователя
+            </h2>
+
+
+            <input type="hidden" id="edit-user-id">
+
+
+            <label>
+
+                Имя
+
+                <input type="text" id="edit-user-name">
+
+            </label>
+
+
+            <label>
+
+                Email
+
+                <input type="email" id="edit-user-email">
+
+            </label>
+
+
+            <label>
+
+                Роль
+
+                <select id="edit-user-role">
+
+                    <option value="1">
+                        Администратор
+                    </option>
+
+                    <option value="2">
+                        Пользователь
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <div class="edit-buttons">
+
+                <button class="btn primary" id="save-user">
+                    Сохранить
+                </button>
+
+
+                <button class="btn cancel" id="cancel-user">
+                    Отмена
+                </button>
+
+            </div>
+
+        </section>
+
+
     </main>
+
+
+    <script src="/static/admin/script.js"></script>
+
 </body>
 
 </html>

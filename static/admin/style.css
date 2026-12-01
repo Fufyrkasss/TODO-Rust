@@ -118,3 +118,109 @@ tr:last-child td {
     color: #e5d7a8;
     background: #383323;
 }
+.done {
+    color: #a8d6b0;
+    background: #26392b;
+}
+.edit-form {
+    display: none;
+
+    margin-top: 3vh;
+    padding: 2%;
+
+    background: #151515;
+
+    border: 1px solid #292929;
+    border-radius: 6px;
+}
+
+.edit-form.active {
+    display: block;
+}
+
+.edit-form h2 {
+    margin-top: 0;
+    margin-bottom: 3vh;
+
+    font-size: 18px;
+}
+
+.edit-form label {
+    display: block;
+
+    margin-bottom: 2vh;
+
+    color: #858585;
+
+    font-size: 13px;
+}
+
+.edit-form input,
+.edit-form textarea,
+.edit-form select {
+    display: block;
+
+    width: 100%;
+
+    margin-top: 1vh;
+
+    padding: 1.5vh 1%;
+
+    box-sizing: border-box;
+
+    background: #101010;
+
+    color: #e5e5e5;
+
+    border: 1px solid #292929;
+
+    font-family: Arial, sans-serif;
+}
+
+.edit-form input:focus,
+.edit-form textarea:focus,
+.edit-form select:focus {
+    outline: none;
+
+    border-color: #9b8cff;
+}
+
+.edit-form textarea {
+    height: 12vh;
+
+    resize: vertical;
+}
+
+.edit-buttons {
+    display: flex;
+
+    gap: 1%;
+}
+
+.edit-form .btn {
+    border: none;
+
+    padding: 1.2vh 2%;
+
+    cursor: pointer;
+}
+
+.edit-form .primary {
+    background: #9b8cff;
+
+    color: #101010;
+}
+
+.edit-form .primary:hover {
+    background: #aa9dff;
+}
+
+.edit-form .cancel {
+    background: #292929;
+
+    color: #e5e5e5;
+}
+
+.edit-form .cancel:hover {
+    background: #383838;
+}

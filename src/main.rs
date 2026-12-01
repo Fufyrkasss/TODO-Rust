@@ -1,5 +1,5 @@
 use axum::{
-    Router, middleware::from_fn_with_state, routing::{get, post},
+    Router, middleware::from_fn_with_state, routing::{get, post, patch},
 };
 use std::sync::{Arc, Mutex};
 use tower_http::services::ServeDir;
@@ -30,12 +30,18 @@ async fn main() {
         .route("/get_all_tasks", get(api::tasks::get_all_tasks_handler))
         .layer(from_fn_with_state(state.clone(),middleware_auth::auth_user::user_middleware));
 
+    let admin_api_routes = Router::new()
+        .route("/edit_task",  patch(api::tasks::edit_task_handler))
+        .layer(from_fn_with_state(state.clone(),middleware_auth::auth_admin::admin_middleware));
+
     let public_routes = Router::new()
         .route("/sign_up", get(handlers::signup::sign_up_handler))
         .route("/log_in", get(handlers::login::login_handler));
 
     let admin_routes = Router::new()
         .route("/admin", get(handlers::admin::admin_handler))
+        .route("/get_all_users", get(api::user::get_all_users_handler))
+        .route("/edit_user",patch(api::user::edit_user_handler))
         .layer(from_fn_with_state(state.clone(),middleware_auth::auth_admin::admin_middleware));
 
     let user_routes = Router::new()
@@ -48,6 +54,7 @@ async fn main() {
         .merge(admin_routes)
         .merge(public_api_routes)
         .merge(user_api_routes)
+        .merge(admin_api_routes)
         .nest_service("/static", ServeDir::new("static"))
         .with_state(state);
 

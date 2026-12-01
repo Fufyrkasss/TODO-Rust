@@ -71,3 +71,54 @@ pub fn get_user_by_name(
 
     Ok(user)
 }
+pub fn get_all_users(
+    conn: &Connection,
+) -> Result<Vec<User>, rusqlite::Error> {
+
+    let mut stmt = conn.prepare(
+        "SELECT id, name, email, password, role
+         FROM user"
+    )?;
+
+    let rows = stmt.query_map([], |row| {
+
+        let role_id: i32 = row.get(4)?;
+
+        let role = get_role_by_id(conn, role_id);
+
+        Ok(User {
+            id: row.get(0)?,
+            name: row.get(1)?,
+            email: row.get(2)?,
+            password: row.get(3)?,
+            role,
+        })
+    })?;
+
+    let mut users = Vec::new();
+
+    for row in rows {
+        users.push(row?);
+    }
+
+    Ok(users)
+}
+pub fn update_user(
+    conn: &Connection,
+    id: i32,
+    name: String,
+    email: String,
+    role: i32,
+) -> Result<(), rusqlite::Error> {
+
+    conn.execute(
+        "UPDATE user
+         SET name = ?1,
+             email = ?2,
+             role = ?3
+         WHERE id = ?4",
+        (&name, &email, role, id),
+    )?;
+
+    Ok(())
+}

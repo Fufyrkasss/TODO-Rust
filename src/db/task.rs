@@ -126,3 +126,24 @@ pub fn get_all_tasks(
 
     Ok(tasks)
 }
+pub fn update_task(
+    conn: &Connection,
+    id: i32,
+    name: String,
+    content: String,
+    status: i32,
+    deadline: String,
+) -> Result<(), rusqlite::Error> {
+
+    conn.execute(
+        "UPDATE task
+         SET name = ?1,
+             content = ?2,
+             status = ?3,
+             deadline = ?4
+         WHERE id = ?5",
+        (&name, &content, status, &deadline, id),
+    )?;
+
+    Ok(())
+}
