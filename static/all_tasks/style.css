@@ -1,18 +1,16 @@
 body {
     margin: 0;
-
     background: #101010;
     color: #e5e5e5;
-
     font-family: Arial, sans-serif;
 }
+
 
 /* Навигация */
 
 .nav {
     width: 90%;
     height: 7vh;
-
     margin: 0 auto;
 
     display: flex;
@@ -40,6 +38,7 @@ body {
     color: #9b8cff;
 }
 
+
 /* Основная часть */
 
 .container {
@@ -48,6 +47,7 @@ body {
 
     padding-top: 5vh;
 }
+
 
 /* Заголовок */
 
@@ -68,6 +68,7 @@ h1 {
 
     font-size: 14px;
 }
+
 
 /* Таблица */
 
@@ -100,6 +101,13 @@ td {
     border-bottom: 1px solid #292929;
 }
 
+tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* Ширина колонок */
+
 th:first-child,
 td:first-child {
     width: 6%;
@@ -120,9 +128,11 @@ td:nth-child(5) {
     width: 15%;
 }
 
-tr:last-child td {
-    border-bottom: none;
+th:nth-child(6),
+td:nth-child(6) {
+    width: 12%;
 }
+
 
 /* Название задачи */
 
@@ -143,6 +153,7 @@ small {
 
     font-size: 13px;
 }
+
 
 /* Статусы */
 
@@ -174,4 +185,67 @@ small {
 .late {
     color: #e5aaaa;
     background: #3d2727;
+}
+
+
+/* Кнопки */
+
+.take-task,
+.complete-task {
+    display: inline-block;
+
+    border: none;
+    border-radius: 4px;
+
+    padding: 8px 14px;
+
+    cursor: pointer;
+
+    font-size: 13px;
+    font-family: Arial, sans-serif;
+
+    white-space: nowrap;
+}
+
+
+/* Взять */
+
+.take-task {
+    background: #9b8cff;
+    color: #101010;
+}
+
+.take-task:hover {
+    background: #aa9dff;
+}
+
+
+/* Выполнено */
+
+.complete-task {
+    background: #26392b;
+    color: #a8d6b0;
+}
+
+.complete-task:hover {
+    background: #304734;
+}
+#logout-button {
+    margin-left: auto;
+
+    background: none;
+    border: none;
+
+    color: #858585;
+
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+
+    cursor: pointer;
+
+    padding: 0;
+}
+
+#logout-button:hover {
+    color: #e5e5e5;
 }

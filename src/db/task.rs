@@ -147,3 +147,31 @@ pub fn update_task(
 
     Ok(())
 }
+pub fn take_task(
+    conn: &Connection,
+    id: i32,
+) -> Result<(), rusqlite::Error> {
+    conn.execute(
+        "UPDATE task
+         SET status = 3
+         WHERE id = ?1
+           AND status = 2",
+        [id],
+    )?;
+
+    Ok(())
+}
+pub fn complete_task(
+    conn: &Connection,
+    id: i32,
+) -> Result<(), rusqlite::Error> {
+    conn.execute(
+        "UPDATE task
+         SET status = 1
+         WHERE id = ?1
+           AND status = 3",
+        [id],
+    )?;
+
+    Ok(())
+}

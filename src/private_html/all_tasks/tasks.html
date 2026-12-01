@@ -13,33 +13,81 @@
 <body>
 
     <nav class="nav">
-        <a class="active" href="/all_tasks">Все задачи</a>
-        <a href="/admin">Админка</a>
-        <a href="/my_user">Пользователь</a>
+
+        <a class="active" href="/all_tasks">
+            Все задачи
+        </a>
+
+        <a href="/admin">
+            Админка
+        </a>
+
+        <a href="/my_user">
+            Пользователь
+        </a>
+
+        <button id="logout-button">
+            Выйти
+        </button>
+
     </nav>
+
 
     <main class="container">
 
         <div class="header">
+
             <div>
-                <h1>Все задачи</h1>
-                <p>Список доступных задач</p>
+
+                <h1>
+                    Все задачи
+                </h1>
+
+                <p>
+                    Список доступных задач
+                </p>
+
             </div>
+
         </div>
+
 
         <div class="panel">
 
             <table id="tasks">
 
                 <thead>
+
                     <tr>
-                        <th>ID</th>
-                        <th>Название</th>
-                        <th>Создатель</th>
-                        <th>Статус</th>
-                        <th>Дедлайн</th>
+
+                        <th>
+                            ID
+                        </th>
+
+                        <th>
+                            Название
+                        </th>
+
+                        <th>
+                            Создатель
+                        </th>
+
+                        <th>
+                            Статус
+                        </th>
+
+                        <th>
+                            Дедлайн
+                        </th>
+
+                        <th>
+                            Действие
+                        </th>
+
                     </tr>
+
                 </thead>
+
 
                 <tbody id="tasks-body">
                 </tbody>
@@ -49,6 +97,7 @@
         </div>
 
     </main>
+
 
     <script src="/static/all_tasks/script.js"></script>
 

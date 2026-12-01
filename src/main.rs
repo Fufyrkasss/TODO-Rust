@@ -21,7 +21,8 @@ async fn main() {
 
     let public_api_routes =  Router::new()
         .route("/register", post(api::register::register_handler))
-        .route("/login", post(api::login::login_handler));
+        .route("/login", post(api::login::login_handler))
+        .route("/logout", post(api::logout::logout_handler));
 
     let user_api_routes = Router::new()
         .route("/me", get(api::user::get_current_user))
@@ -32,6 +33,8 @@ async fn main() {
 
     let admin_api_routes = Router::new()
         .route("/edit_task",  patch(api::tasks::edit_task_handler))
+        .route("/get_all_users", get(api::user::get_all_users_handler))
+        .route("/edit_user",patch(api::user::edit_user_handler))
         .layer(from_fn_with_state(state.clone(),middleware_auth::auth_admin::admin_middleware));
 
     let public_routes = Router::new()
@@ -40,13 +43,13 @@ async fn main() {
 
     let admin_routes = Router::new()
         .route("/admin", get(handlers::admin::admin_handler))
-        .route("/get_all_users", get(api::user::get_all_users_handler))
-        .route("/edit_user",patch(api::user::edit_user_handler))
         .layer(from_fn_with_state(state.clone(),middleware_auth::auth_admin::admin_middleware));
 
     let user_routes = Router::new()
         .route("/all_tasks", get(handlers::all_tasks::all_tasks_handler))
         .route("/my_user", get(handlers::user::user_handler))
+        .route("/take_task", post(api::tasks::take_task_handler))
+        .route("/complete_task", post(api::tasks::complete_task_handler))
         .layer(from_fn_with_state(state.clone(),middleware_auth::auth_user::user_middleware));
 
     let app = public_routes

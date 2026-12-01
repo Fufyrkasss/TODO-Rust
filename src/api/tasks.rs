@@ -13,6 +13,9 @@ use crate::{
     db::task::create_task as create_task_db,
     db::task::get_all_tasks,
     db::task::update_task,
+    db::task::take_task,
+    db::task::complete_task,
+    models::task::TaskIdRequest,
     models::task::EditTaskRequest,
 };
 
@@ -207,6 +210,50 @@ pub async fn edit_task_handler(
         Err(_) => {
             Json(serde_json::json!({
                 "error": "Failed to update task"
+            }))
+        }
+    }
+}
+pub async fn take_task_handler(
+    State(state): State<AppState>,
+    Json(data): Json<TaskIdRequest>,
+) -> impl IntoResponse {
+
+    let conn = state.conn.lock().unwrap();
+
+    match take_task(&conn, data.id) {
+
+        Ok(_) => {
+            Json(serde_json::json!({
+                "message": "Task taken"
+            }))
+        }
+
+        Err(_) => {
+            Json(serde_json::json!({
+                "error": "Failed to take task"
+            }))
+        }
+    }
+}
+pub async fn complete_task_handler(
+    State(state): State<AppState>,
+    Json(data): Json<TaskIdRequest>,
+) -> impl IntoResponse {
+
+    let conn = state.conn.lock().unwrap();
+
+    match complete_task(&conn, data.id) {
+
+        Ok(_) => {
+            Json(serde_json::json!({
+                "message": "Task completed"
+            }))
+        }
+
+        Err(_) => {
+            Json(serde_json::json!({
+                "error": "Failed to complete task"
             }))
         }
     }

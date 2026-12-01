@@ -38,3 +38,7 @@ pub struct EditTaskRequest {
     pub status: i32,
     pub deadline: String,
 }
+#[derive(Deserialize)]
+pub struct TaskIdRequest {
+    pub id: i32,
+}

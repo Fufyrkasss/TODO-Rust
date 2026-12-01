@@ -13,9 +13,23 @@
 <body>
 
     <nav class="nav">
-        <a href="/all_tasks">Все задачи</a>
-        <a href="/admin">Админка</a>
-        <a class="active" href="/my_user">Пользователь</a>
+
+        <a href="/all_tasks">
+            Все задачи
+        </a>
+
+        <a href="/admin">
+            Админка
+        </a>
+
+        <a class="active" href="/my_user">
+            Пользователь
+        </a>
+
+        <button id="logout-button">
+            Выйти
+        </button>
+
     </nav>
 
     <main class="container">
@@ -63,21 +77,14 @@
                 <label>
                     Название
 
-                    <input
-                        id="task-name"
-                        type="text"
-                        placeholder="Введите название задачи"
-                    >
+                    <input id="task-name" type="text" placeholder="Введите название задачи">
                 </label>
 
 
                 <label>
                     Описание
 
-                    <textarea
-                        id="task-content"
-                        placeholder="Введите описание задачи"
-                    ></textarea>
+                    <textarea id="task-content" placeholder="Введите описание задачи"></textarea>
                 </label>
 
 
@@ -97,19 +104,13 @@
                     <label>
                         Дедлайн
 
-                        <input
-                            id="task-deadline"
-                            type="date"
-                        >
+                        <input id="task-deadline" type="date">
                     </label>
 
                 </div>
 
 
-                <button
-                    class="btn primary"
-                    id="create-task"
-                >
+                <button class="btn primary" id="create-task">
                     Добавить задачу
                 </button>
 
@@ -124,10 +125,7 @@
 
             <h2>Мои задачи</h2>
 
-            <div
-                class="panel"
-                id="tasks-list"
-            >
+            <div class="panel" id="tasks-list">
             </div>
 
         </section>

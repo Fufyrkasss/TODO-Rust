@@ -174,3 +174,24 @@ createTaskButton.addEventListener("click", async () => {
 
 loadUser();
 loadTasks();
+
+const logoutButton = document.querySelector("#logout-button");
+
+logoutButton.addEventListener("click", async () => {
+
+    try {
+
+        await fetch("/logout", {
+            method: "POST"
+        });
+
+        window.location.href = "/log_in";
+
+    } catch (error) {
+
+        console.error(
+            "Ошибка выхода:",
+            error
+        );
+    }
+});

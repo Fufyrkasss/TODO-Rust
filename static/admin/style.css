@@ -224,3 +224,22 @@ tr:last-child td {
 .edit-form .cancel:hover {
     background: #383838;
 }
+#logout-button {
+    margin-left: auto;
+
+    background: none;
+    border: none;
+
+    color: #858585;
+
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+
+    cursor: pointer;
+
+    padding: 0;
+}
+
+#logout-button:hover {
+    color: #e5e5e5;
+}
