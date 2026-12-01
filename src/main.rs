@@ -10,6 +10,7 @@ mod handlers;
 mod token_auth;
 mod api;
 mod middleware_auth;
+mod hash;
 
 #[tokio::main]
 async fn main() {

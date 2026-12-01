@@ -47,24 +47,6 @@ pub fn get_tasks_by_creator(
 
     Ok(tasks)
 }
-
-pub fn get_task_by_id(conn: &Connection, id: i32) -> Result<Task> {
-    let task = conn.query_row(
-        "SELECT * FROM task WHERE id = ?1",
-        [id],
-        |row| {
-            Ok(Task{
-                id: row.get(0)?,
-                name: row.get(1)?,
-                content: row.get(2)?,
-                status: get_status_by_id(conn, row.get(3)?),
-                creator: get_user_by_id(conn, row.get(4)?).unwrap(),
-                deadline: row.get(5)?
-            })
-        }
-    );
-    task
-}
 pub fn create_task(
     conn: &Connection,
     name: String,

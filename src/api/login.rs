@@ -2,21 +2,16 @@ use crate::models::login::LoginRequest;
 use crate::models::state::AppState;
 use crate::models::user::Role;
 
-use axum::{
-    extract::State,
-    Json,
-    response::IntoResponse,
-    http::HeaderMap,
-};
+use axum::{Json, extract::State, http::HeaderMap, response::IntoResponse};
 
 use crate::db::user::get_user_by_name;
 use crate::token_auth::create::create_token;
+use crate::hash::verify::verify_password;
 
 pub async fn login_handler(
     State(state): State<AppState>,
     Json(data): Json<LoginRequest>,
 ) -> impl IntoResponse {
-
     let user = {
         let conn = state.conn.lock().unwrap();
 
@@ -26,15 +21,17 @@ pub async fn login_handler(
             Err(_) => {
                 return Json(serde_json::json!({
                     "error": "User not found"
-                })).into_response();
+                }))
+                .into_response();
             }
         }
     };
 
-    if user.password != data.password {
+    if !verify_password(&data.password, &user.password) {
         return Json(serde_json::json!({
             "error": "Incorrect password"
-        })).into_response();
+        }))
+        .into_response();
     }
 
     let token = create_token(
@@ -59,5 +56,6 @@ pub async fn login_handler(
         Json(serde_json::json!({
             "message": "Login completed"
         })),
-    ).into_response()
+    )
+        .into_response()
 }

@@ -8,17 +8,19 @@ use crate::models::register::RegisterRequest;
 use crate::models::state::AppState;
 use crate::db::user::create_user;
 use crate::token_auth::create::create_token;
+use crate::hash::password_hashing::hash_password;
 
 pub async fn register_handler(
     State(state): State<AppState>,
     Json(data): Json<RegisterRequest>,
 ) -> impl IntoResponse {
     let conn = state.conn.lock().unwrap();
+    let password = hash_password(&data.password).unwrap();
     let user_id = match create_user(
         &conn,
         &data.name,
         &data.email,
-        &data.password,
+        &password,
     ) {
         Ok(id) => id,
 
