@@ -1,4 +1,5 @@
 use rusqlite::{Connection, Result};
+use std::env;
 
 use crate::hash::password_hashing::hash_password;
 
@@ -66,11 +67,13 @@ pub fn init_db(conn: &Connection) -> Result<()> {
         VALUES (2, 'user')",
         (),
     )?;
-    let admin_password = hash_password("admin").unwrap();
+    let password_from_env = env::var("ADMIN_PASSWORD").expect("ADMIN_PASSWORD not founded");
+    let admin_password = hash_password(&password_from_env).unwrap();
+    let admin_login = env::var("ADMIN_LOGIN").expect("ADMIN_LOGIN not founded");
     conn.execute(
         "INSERT OR IGNORE INTO user (id, name, email, password, role)
-        VALUES (1, 'admin', 'Admin@gg.com', ?1, 1)",
-        [&admin_password],
+        VALUES (1, ?1, 'Admin@gg.com', ?2, 1)",
+        [&admin_login ,&admin_password],
     )?;
     Ok(())
 }
