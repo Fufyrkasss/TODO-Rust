@@ -7,5 +7,7 @@ pub mod user;
 use rusqlite::{Connection, Result};
 
 pub fn connect() -> Result<Connection> {
-    Connection::open("todo.db")
+    let conn = Connection::open("todo.db")?;
+    conn.execute("PRAGMA foreign_keys = ON", [])?;
+    Ok(conn)
 }

@@ -79,7 +79,6 @@ pub async fn create_task_handler(
             }));
         }
     };
-
     match create_task_db(
         &conn,
         data.name,

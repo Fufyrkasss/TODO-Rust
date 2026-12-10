@@ -4,19 +4,27 @@ use crate::hash::password_hashing::hash_password;
 
 pub fn init_db(conn: &Connection) -> Result<()> {
     conn.execute(
+        "CREATE TABLE IF NOT EXISTS role (
+            id    INTEGER PRIMARY KEY,
+            name  TEXT NOT NULL
+        )",
+        (),
+    )?;
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS status (
+            id       INTEGER PRIMARY KEY,
+            name     TEXT NOT NULL
+        )",
+        (),
+    )?;
+    conn.execute(
         "CREATE TABLE IF NOT EXISTS user (
             id       INTEGER PRIMARY KEY,
             name     TEXT UNIQUE,
             email    TEXT UNIQUE,
             password TEXT NOT NULL,
-            role     INTEGER
-        )",
-        (),
-    )?;
-    conn.execute(
-        "CREATE TABLE IF NOT EXISTS role (
-            id    INTEGER PRIMARY KEY,
-            name  TEXT NOT NULL
+            role     INTEGER,
+            FOREIGN KEY (role) REFERENCES role(id)
         )",
         (),
     )?;
@@ -25,16 +33,11 @@ pub fn init_db(conn: &Connection) -> Result<()> {
             id       INTEGER PRIMARY KEY,
             name     TEXT NOT NULL,
             content  TEXT NOT NULL,
-            status   INTEGER,
-            creator  INTEGER,
-            deadline TEXT NOT NULL
-        )",
-        (),
-    )?;
-    conn.execute(
-        "CREATE TABLE IF NOT EXISTS status (
-            id       INTEGER PRIMARY KEY,
-            name     TEXT NOT NULL
+            status   INTEGER NOT NULL,
+            creator  INTEGER NOT NULL,
+            deadline TEXT NOT NULL,
+            FOREIGN KEY (status) REFERENCES status(id),
+            FOREIGN KEY (creator) REFERENCES user(id)
         )",
         (),
     )?;
