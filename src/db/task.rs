@@ -3,14 +3,11 @@ use rusqlite::{
     Result,
 };
 
-use crate::models::task::{Status, Task};
+use crate::models::task::Task;
 use super::status::get_status_by_id;
 use super::user::get_user_by_id;
 
-pub fn get_tasks_by_creator(
-    conn: &Connection,
-    creator_id: i32,
-) -> Result<Vec<Task>, rusqlite::Error> {
+pub fn get_tasks_by_creator(conn: &Connection, creator_id: i32,) -> Result<Vec<Task>, rusqlite::Error> {
     
     let mut stmt = conn.prepare(
         "SELECT id, name, content, status, creator, deadline
@@ -19,22 +16,17 @@ pub fn get_tasks_by_creator(
     )?;
 
     let rows = stmt.query_map([creator_id], |row| {
-        let status_id: i32 = row.get(3)?;
-        let creator_id: i32 = row.get(4)?;
 
-        let status = get_status_by_id(conn, status_id);
+        let status = get_status_by_id(conn, row.get(3)?)?;
 
-        let creator = get_user_by_id(conn, creator_id)
-            .map_err(|e| {
-                rusqlite::Error::ToSqlConversionFailure(Box::new(e))
-            })?;
+        let creator = get_user_by_id(conn, row.get(4)?)?;
 
         Ok(Task {
             id: row.get(0)?,
             name: row.get(1)?,
             content: row.get(2)?,
-            creator,
-            status,
+            creator: creator,
+            status: status,
             deadline: row.get(5)?,
         })
     })?;
@@ -63,9 +55,7 @@ pub fn create_task(
 
     Ok(())
 }
-pub fn get_all_tasks(
-    conn: &Connection,
-) -> Result<Vec<Task>, rusqlite::Error> {
+pub fn get_all_tasks(conn: &Connection) -> Result<Vec<Task>, rusqlite::Error> {
 
     let mut stmt = conn.prepare(
         "SELECT id, name, content, status, creator, deadline
@@ -74,14 +64,7 @@ pub fn get_all_tasks(
 
     let rows = stmt.query_map([], |row| {
 
-        let status_id: i32 = row.get(3)?;
-
-        let status = match status_id {
-            1 => Status::Done,
-            2 => Status::UnDone,
-            3 => Status::InProgress,
-            _ => Status::None,
-        };
+        let status = get_status_by_id(conn, row.get(3)?)?;
 
         let creator_id: i32 = row.get(4)?;
 
@@ -129,10 +112,7 @@ pub fn update_task(
 
     Ok(())
 }
-pub fn take_task(
-    conn: &Connection,
-    id: i32,
-) -> Result<(), rusqlite::Error> {
+pub fn take_task(conn: &Connection, id: i32,) -> Result<(), rusqlite::Error> {
     conn.execute(
         "UPDATE task
          SET status = 3
@@ -143,10 +123,7 @@ pub fn take_task(
 
     Ok(())
 }
-pub fn complete_task(
-    conn: &Connection,
-    id: i32,
-) -> Result<(), rusqlite::Error> {
+pub fn complete_task(conn: &Connection, id: i32) -> Result<(), rusqlite::Error> {
     conn.execute(
         "UPDATE task
          SET status = 1
