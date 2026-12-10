@@ -1,7 +1,4 @@
-use rusqlite::{
-    Connection,
-    Result,
-};
+use rusqlite::{Connection, Result};
 
 use crate::hash::password_hashing::hash_password;
 

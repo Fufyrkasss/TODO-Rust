@@ -1,22 +1,20 @@
-use rusqlite::{
-    Connection,
-    Result,
-};
+use rusqlite::{Connection, Result};
+
+use super::{status::get_status_by_id, user::get_user_by_id};
 
 use crate::models::task::Task;
-use super::status::get_status_by_id;
-use super::user::get_user_by_id;
 
-pub fn get_tasks_by_creator(conn: &Connection, creator_id: i32,) -> Result<Vec<Task>, rusqlite::Error> {
-    
+pub fn get_tasks_by_creator(
+    conn: &Connection,
+    creator_id: i32,
+) -> Result<Vec<Task>, rusqlite::Error> {
     let mut stmt = conn.prepare(
         "SELECT id, name, content, status, creator, deadline
          FROM task
-         WHERE creator = ?1"
+         WHERE creator = ?1",
     )?;
 
     let rows = stmt.query_map([creator_id], |row| {
-
         let status = get_status_by_id(conn, row.get(3)?)?;
 
         let creator = get_user_by_id(conn, row.get(4)?)?;
@@ -56,22 +54,18 @@ pub fn create_task(
     Ok(())
 }
 pub fn get_all_tasks(conn: &Connection) -> Result<Vec<Task>, rusqlite::Error> {
-
     let mut stmt = conn.prepare(
         "SELECT id, name, content, status, creator, deadline
-         FROM task"
+         FROM task",
     )?;
 
     let rows = stmt.query_map([], |row| {
-
         let status = get_status_by_id(conn, row.get(3)?)?;
 
         let creator_id: i32 = row.get(4)?;
 
         let creator = get_user_by_id(conn, creator_id)
-            .map_err(|e| {
-                rusqlite::Error::ToSqlConversionFailure(Box::new(e))
-            })?;
+            .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))?;
 
         Ok(Task {
             id: row.get(0)?,
@@ -99,7 +93,6 @@ pub fn update_task(
     status: i32,
     deadline: String,
 ) -> Result<(), rusqlite::Error> {
-
     conn.execute(
         "UPDATE task
          SET name = ?1,
@@ -112,7 +105,7 @@ pub fn update_task(
 
     Ok(())
 }
-pub fn take_task(conn: &Connection, id: i32,) -> Result<(), rusqlite::Error> {
+pub fn take_task(conn: &Connection, id: i32) -> Result<(), rusqlite::Error> {
     conn.execute(
         "UPDATE task
          SET status = 3

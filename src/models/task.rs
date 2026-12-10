@@ -1,8 +1,5 @@
 use super::user::User;
-use serde::{
-    Serialize,
-    Deserialize,
-};
+use serde::{Deserialize, Serialize};
 
 #[derive(Serialize)]
 pub enum Status {
@@ -13,7 +10,7 @@ pub enum Status {
 }
 
 #[derive(Serialize)]
-pub struct Task{
+pub struct Task {
     pub id: i32,
     pub name: String,
     pub content: String,

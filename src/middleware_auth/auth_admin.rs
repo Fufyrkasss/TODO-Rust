@@ -1,12 +1,13 @@
-use crate::models::{state::AppState, user::Role};
-use crate::token_auth::validate::validate_token;
+use crate::{
+    models::{state::AppState, user::Role},
+    token_auth::validate::validate_token,
+};
 
 use axum::{
     extract::{Request, State},
     middleware::Next,
     response::{IntoResponse, Redirect, Response},
 };
-
 
 pub async fn admin_middleware(
     State(state): State<AppState>,

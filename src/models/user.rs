@@ -1,7 +1,4 @@
-use serde::{
-    Serialize,
-    Deserialize,
-};
+use serde::{Deserialize, Serialize};
 #[derive(Serialize)]
 pub enum Role {
     Admin,
@@ -9,7 +6,7 @@ pub enum Role {
     None,
 }
 #[derive(Serialize)]
-pub struct User{
+pub struct User {
     pub id: i32,
     pub name: String,
     pub email: String,

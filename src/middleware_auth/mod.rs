@@ -1,2 +1,2 @@
-pub mod auth_user;
 pub mod auth_admin;
+pub mod auth_user;

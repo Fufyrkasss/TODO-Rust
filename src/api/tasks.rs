@@ -1,64 +1,31 @@
 use axum::{
-    extract::{Request, State},
-    response::IntoResponse,
     Json,
+    extract::{Request, State},
     http::HeaderMap,
+    response::IntoResponse,
 };
 
 use crate::{
-    db::task::get_tasks_by_creator,
-    models::state::AppState,
-    token_auth::validate::validate_token,
-    models::task::CreateTaskRequest,
-    db::task::create_task as create_task_db,
-    db::task::get_all_tasks,
-    db::task::update_task,
-    db::task::take_task,
-    db::task::complete_task,
-    models::task::TaskIdRequest,
-    models::task::EditTaskRequest,
+    db::task::{
+        complete_task, create_task as create_task_db, get_all_tasks, get_tasks_by_creator,
+        take_task, update_task,
+    },
+    models::{
+        state::AppState,
+        task::{CreateTaskRequest, EditTaskRequest, TaskIdRequest},
+    },
+    token_auth::{extract::get_token_from_header, validate::validate_token},
 };
 
 pub async fn get_my_tasks_handler(
     State(state): State<AppState>,
     request: Request,
 ) -> impl IntoResponse {
-
-    let token = match request.headers().get("cookie") {
-        Some(cookie) => {
-            let cookie = match cookie.to_str() {
-                Ok(cookie) => cookie,
-                Err(_) => {
-                    return Json(serde_json::json!({
-                        "error": "Invalid cookie"
-                    }));
-                }
-            };
-
-            let mut token = None;
-
-            for part in cookie.split(';') {
-                let part = part.trim();
-
-                if let Some(value) = part.strip_prefix("token=") {
-                    token = Some(value.to_string());
-                    break;
-                }
-            }
-
-            match token {
-                Some(token) => token,
-                None => {
-                    return Json(serde_json::json!({
-                        "error": "Token not found"
-                    }));
-                }
-            }
-        }
-
-        None => {
+    let token = match get_token_from_header(request.headers()) {
+        Ok(token) => token,
+        Err(err) => {
             return Json(serde_json::json!({
-                "error": "Cookie not found"
+                "error": err
             }));
         }
     };
@@ -93,42 +60,11 @@ pub async fn create_task_handler(
     headers: HeaderMap,
     Json(data): Json<CreateTaskRequest>,
 ) -> impl IntoResponse {
-
-    let token = match headers.get("cookie") {
-        Some(cookie) => {
-            let cookie = match cookie.to_str() {
-                Ok(cookie) => cookie,
-                Err(_) => {
-                    return Json(serde_json::json!({
-                        "error": "Invalid cookie"
-                    }));
-                }
-            };
-
-            let mut token = None;
-
-            for part in cookie.split(';') {
-                let part = part.trim();
-
-                if let Some(value) = part.strip_prefix("token=") {
-                    token = Some(value.to_string());
-                    break;
-                }
-            }
-
-            match token {
-                Some(token) => token,
-                None => {
-                    return Json(serde_json::json!({
-                        "error": "Token not found"
-                    }));
-                }
-            }
-        }
-
-        None => {
+    let token = match get_token_from_header(&headers) {
+        Ok(token) => token,
+        Err(err) => {
             return Json(serde_json::json!({
-                "error": "Cookie not found"
+                "error": err
             }));
         }
     };
@@ -152,44 +88,32 @@ pub async fn create_task_handler(
         user.id,
         data.deadline,
     ) {
-        Ok(_) => {
-            Json(serde_json::json!({
-                "message": "Task created"
-            }))
-        }
+        Ok(_) => Json(serde_json::json!({
+            "message": "Task created"
+        })),
 
-        Err(_) => {
-            Json(serde_json::json!({
-                "error": "Failed to create task"
-            }))
-        }
+        Err(_) => Json(serde_json::json!({
+            "error": "Failed to create task"
+        })),
     }
 }
-pub async fn get_all_tasks_handler(
-    State(state): State<AppState>,
-) -> impl IntoResponse {
+pub async fn get_all_tasks_handler(State(state): State<AppState>) -> impl IntoResponse {
     let conn = state.conn.lock().unwrap();
 
     match get_all_tasks(&conn) {
+        Ok(tasks) => Json(serde_json::json!({
+            "tasks": tasks
+        })),
 
-        Ok(tasks) => {
-            Json(serde_json::json!({
-                "tasks": tasks
-            }))
-        }
-
-        Err(_) => {
-            Json(serde_json::json!({
-                "error": "Failed to get tasks"
-            }))
-        }
+        Err(_) => Json(serde_json::json!({
+            "error": "Failed to get tasks"
+        })),
     }
 }
 pub async fn edit_task_handler(
     State(state): State<AppState>,
     Json(data): Json<EditTaskRequest>,
 ) -> impl IntoResponse {
-
     let conn = state.conn.lock().unwrap();
 
     match update_task(
@@ -200,61 +124,44 @@ pub async fn edit_task_handler(
         data.status,
         data.deadline,
     ) {
+        Ok(_) => Json(serde_json::json!({
+            "message": "Task updated"
+        })),
 
-        Ok(_) => {
-            Json(serde_json::json!({
-                "message": "Task updated"
-            }))
-        }
-
-        Err(_) => {
-            Json(serde_json::json!({
-                "error": "Failed to update task"
-            }))
-        }
+        Err(_) => Json(serde_json::json!({
+            "error": "Failed to update task"
+        })),
     }
 }
 pub async fn take_task_handler(
     State(state): State<AppState>,
     Json(data): Json<TaskIdRequest>,
 ) -> impl IntoResponse {
-
     let conn = state.conn.lock().unwrap();
 
     match take_task(&conn, data.id) {
+        Ok(_) => Json(serde_json::json!({
+            "message": "Task taken"
+        })),
 
-        Ok(_) => {
-            Json(serde_json::json!({
-                "message": "Task taken"
-            }))
-        }
-
-        Err(_) => {
-            Json(serde_json::json!({
-                "error": "Failed to take task"
-            }))
-        }
+        Err(_) => Json(serde_json::json!({
+            "error": "Failed to take task"
+        })),
     }
 }
 pub async fn complete_task_handler(
     State(state): State<AppState>,
     Json(data): Json<TaskIdRequest>,
 ) -> impl IntoResponse {
-
     let conn = state.conn.lock().unwrap();
 
     match complete_task(&conn, data.id) {
+        Ok(_) => Json(serde_json::json!({
+            "message": "Task completed"
+        })),
 
-        Ok(_) => {
-            Json(serde_json::json!({
-                "message": "Task completed"
-            }))
-        }
-
-        Err(_) => {
-            Json(serde_json::json!({
-                "error": "Failed to complete task"
-            }))
-        }
+        Err(_) => Json(serde_json::json!({
+            "error": "Failed to complete task"
+        })),
     }
 }

@@ -1,5 +1,5 @@
+use hmac::Hmac;
 use serde::{Deserialize, Serialize};
-use hmac::{Hmac};
 use sha2::Sha256;
 
 #[derive(Serialize, Deserialize)]

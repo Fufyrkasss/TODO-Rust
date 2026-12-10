@@ -1,57 +1,24 @@
 use axum::{
+    Json,
     extract::{Request, State},
     response::IntoResponse,
-    Json,
 };
 
 use crate::{
-    models::state::AppState,
-    models::user::EditUserRequest,
-    token_auth::validate::validate_token,
-    db::user::get_all_users,
-    db::user::update_user,
+    db::user::{get_all_users, update_user},
+    models::{state::AppState, user::EditUserRequest, user::Role},
+    token_auth::{extract::get_token_from_header, validate::validate_token},
 };
 
 pub async fn get_current_user(
     State(state): State<AppState>,
     request: Request,
 ) -> impl IntoResponse {
-
-    let token = match request.headers().get("cookie") {
-        Some(cookie) => {
-            let cookie = match cookie.to_str() {
-                Ok(cookie) => cookie,
-                Err(_) => {
-                    return Json(serde_json::json!({
-                        "error": "Invalid cookie"
-                    }));
-                }
-            };
-
-            let mut token = None;
-
-            for part in cookie.split(';') {
-                let part = part.trim();
-
-                if let Some(value) = part.strip_prefix("token=") {
-                    token = Some(value.to_string());
-                    break;
-                }
-            }
-
-            match token {
-                Some(token) => token,
-                None => {
-                    return Json(serde_json::json!({
-                        "error": "Token not found"
-                    }));
-                }
-            }
-        }
-
-        None => {
+    let token = match get_token_from_header(request.headers()) {
+        Ok(token) => token,
+        Err(err) => {
             return Json(serde_json::json!({
-                "error": "Cookie not found"
+                "error": err
             }));
         }
     };
@@ -72,62 +39,38 @@ pub async fn get_current_user(
         "name": user.name,
         "email": user.email,
         "role": match user.role {
-            crate::models::user::Role::Admin => "admin",
-            crate::models::user::Role::User => "user",
-            crate::models::user::Role::None => "none",
+            Role::Admin => "admin",
+            Role::User => "user",
+            Role::None => "none",
         }
     }))
 }
-pub async fn get_all_users_handler(
-    State(state): State<AppState>,
-) -> impl IntoResponse {
-
+pub async fn get_all_users_handler(State(state): State<AppState>) -> impl IntoResponse {
     let conn = state.conn.lock().unwrap();
 
     match get_all_users(&conn) {
+        Ok(users) => Json(serde_json::json!({
+            "users": users
+        })),
 
-        Ok(users) => {
-            Json(serde_json::json!({
-                "users": users
-            }))
-        }
-
-        Err(_) => {
-            Json(serde_json::json!({
-                "error": "Failed to get users"
-            }))
-        }
+        Err(_) => Json(serde_json::json!({
+            "error": "Failed to get users"
+        })),
     }
 }
 pub async fn edit_user_handler(
     State(state): State<AppState>,
     Json(data): Json<EditUserRequest>,
 ) -> impl IntoResponse {
-
     let conn = state.conn.lock().unwrap();
 
-    match update_user(
-        &conn,
-        data.id,
-        data.name,
-        data.email,
-        data.role,
-    ) {
+    match update_user(&conn, data.id, data.name, data.email, data.role) {
+        Ok(_) => Json(serde_json::json!({
+            "message": "User updated"
+        })),
 
-        Ok(_) => {
-
-            Json(serde_json::json!({
-                "message": "User updated"
-            }))
-
-        }
-
-        Err(_) => {
-
-            Json(serde_json::json!({
-                "error": "Failed to update user"
-            }))
-
-        }
+        Err(_) => Json(serde_json::json!({
+            "error": "Failed to update user"
+        })),
     }
 }

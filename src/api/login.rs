@@ -1,12 +1,11 @@
-use crate::models::login::LoginRequest;
-use crate::models::state::AppState;
-use crate::models::user::Role;
+use crate::{
+    db::user::get_user_by_name,
+    hash::verify::verify_password,
+    models::{login::LoginRequest, state::AppState, user::Role},
+    token_auth::create::create_token,
+};
 
 use axum::{Json, extract::State, http::HeaderMap, response::IntoResponse};
-
-use crate::db::user::get_user_by_name;
-use crate::token_auth::create::create_token;
-use crate::hash::verify::verify_password;
 
 pub async fn login_handler(
     State(state): State<AppState>,

@@ -1,22 +1,12 @@
-use std::time::{
-    SystemTime,
-    UNIX_EPOCH
-};
+use std::time::{SystemTime, UNIX_EPOCH};
 
-use base64::{
-    engine::general_purpose::URL_SAFE_NO_PAD,
-    Engine
-};
+use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
 
 use std::env;
 
 use hmac::Mac;
 
-use super::model::{
-    Payload,
-    Header,
-    HmacSha256
-};
+use super::model::{Header, HmacSha256, Payload};
 
 pub fn create_token(user_id: i32, role: String, exp_time_in_hours: u64) -> String {
     let now = SystemTime::now()
@@ -27,7 +17,7 @@ pub fn create_token(user_id: i32, role: String, exp_time_in_hours: u64) -> Strin
     let payload = Payload {
         user_id: user_id,
         role: role,
-        exp: exp
+        exp: exp,
     };
     let header = Header {
         alg: "HS256".to_string(),
@@ -37,21 +27,16 @@ pub fn create_token(user_id: i32, role: String, exp_time_in_hours: u64) -> Strin
     let payload_json = serde_json::to_string(&payload).unwrap();
     let header_encoded = URL_SAFE_NO_PAD.encode(header_json);
     let payload_encoded = URL_SAFE_NO_PAD.encode(payload_json);
-    let message = format!(
-        "{}.{}",
-        header_encoded,
-        payload_encoded
-    );
+    let message = format!("{}.{}", header_encoded, payload_encoded);
     let secret = env::var("JWT_SECRET").expect("JWT_SECRET not founded");
     let secret = secret.as_bytes();
     let mut mac = HmacSha256::new_from_slice(secret).expect("Hmac failed to create");
     mac.update(message.as_bytes());
     let signature = mac.finalize().into_bytes();
     let signature_encoded = URL_SAFE_NO_PAD.encode(signature);
-    let token = format!("{}.{}.{}",
-        header_encoded,
-        payload_encoded,
-        signature_encoded
+    let token = format!(
+        "{}.{}.{}",
+        header_encoded, payload_encoded, signature_encoded
     );
     token
 }

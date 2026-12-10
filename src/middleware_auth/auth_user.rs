@@ -1,5 +1,4 @@
-use crate::models::state::AppState;
-use crate::token_auth::validate::validate_token;
+use crate::{models::state::AppState, token_auth::validate::validate_token};
 
 use axum::{
     extract::{Request, State},
