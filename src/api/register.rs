@@ -11,8 +11,9 @@ pub async fn register_handler(
     State(state): State<AppState>,
     Json(data): Json<RegisterRequest>,
 ) -> impl IntoResponse {
-    let conn = state.conn.lock().unwrap();
     let password = hash_password(&data.password).unwrap();
+    let conn = state.conn.lock().unwrap();
+    
     let user_id = match create_user(&conn, &data.name, &data.email, &password) {
         Ok(id) => id,
 
